@@ -32,6 +32,12 @@ The second idea is the flip cue. Bubbles appearing means little — early bubble
 
 Weak spots: buttermilk thickness varies by brand, so the first pancake partly tests your carton; 190°C assumes you can judge pan heat; and once the soda goes in, cook promptly — that fizz will not wait.
 
+## Judging the pan, and the first pancake
+
+No thermometer? Flick a few drops of water into the dry pan. At about 190°C they should skitter and dance on a cushion of steam before evaporating — if they sit and simmer, the pan is too cool and the pancake will spread and pale; if they vanish instantly with a sharp hiss, it is too hot and the bottom will scorch before the bubbles tell you to flip. A thin wipe of butter is the other cue: it should foam and smell nutty, not brown on contact.
+
+Treat the first pancake as the test it honestly is. It tells you three things the line cannot: whether your buttermilk made the batter thicker or thinner than intended (a spoonful more buttermilk loosens a batter that mounds too stiffly), whether your dial's idea of medium matches 190°C, and how fast your pan recovers between pancakes. Adjust the heat after that one, not during it, and do not press the pancake flat with the spatula after flipping — that squeezes out the lift the last-second soda just gave you. The second pancake is usually the best-looking of the batch, and the cook eating the first one standing at the stove is tradition, not failure.
+
 ## Running it
 
 ```sh

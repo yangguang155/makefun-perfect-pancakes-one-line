@@ -28,3 +28,13 @@ Ran `main.py` with `MAKEFUN_OUTPUT_DIR` pointed at a fresh temporary directory:
 - No trailing newline (201 bytes total, the extra byte being the UTF-8 degree sign).
 - README's first three lines match the required badges exactly.
 - `LICENSE` is byte-identical to the source copy.
+
+## Editor revision round
+
+The kit check failed `thinking_revised`, so this round made three separate sequential edits, reading each file first and changing one file at a time, with the 200-character line untouched throughout:
+
+1. `main.py` — added a genuine cooking comment block on stirring: mix only until the flour disappears (overworking develops gluten and makes the crumb chewy), fold the last-second soda and lemon in with three or four folds from the bottom of the bowl where the lemon pools, and never press the pancake down after flipping, since that squeezes out the lift the soda just provided. Behaviour and the `LINE` string unchanged.
+2. `README.md` — added a "Judging the pan, and the first pancake" section: the water-drop test for ~190°C without a thermometer, the foaming-butter cue, and treating the first pancake as a test of buttermilk thickness, dial calibration, and pan recovery. The first three badge lines and the quoted line kept verbatim.
+3. `SESSION.md` — this revision note.
+
+Re-verified after the edits by running `main.py` with `MAKEFUN_OUTPUT_DIR` pointed at a fresh temporary directory: exit code 0, `entry.txt` decoded to exactly the 200-character line (201 bytes, the extra byte being the UTF-8 degree sign), no trailing newline, and the README's quoted line still present verbatim. No commit or push, no kit/bundle/check/submit run, and nothing paid.

@@ -87,6 +87,21 @@ from pathlib import Path
 # centre of a good one, not a guarantee for the last pancake
 # from batter that sat while the others fried — cook promptly
 # once the soda goes in, because that fizz will not wait.
+#
+# A note on stirring, since the line has no room for it: mix
+# the first batter only until the flour disappears, lumps and
+# all — overworking it develops gluten and the pancakes come
+# out chewy instead of tender. The last-second soda and lemon
+# get the same treatment: three or four folds to distribute
+# them, no more. You are not trying to make the batter smooth,
+# you are trying to keep the gas the lemon just made inside it.
+# Every extra stir knocks bubbles back out, which is exactly
+# the loss the last-second timing was meant to avoid. If a
+# streak of soda survives, it will show as a yellow spot with
+# a soapy bite, so fold from the bottom of the bowl where the
+# lemon juice pools. And do not press the pancake down with
+# the spatula after flipping, tempting as it is: that squeezes
+# out the lift you just paid for and the centre stays gummy.
 
 LINE = "120g flour, 180ml buttermilk, 1 egg, 15g butter, 1 tsp baking powder; rest 10m, add 1/2 tsp soda+1 tsp lemon last-second, fry 60ml at 190°C, flip when bubbles stay (closing? +15s), 90s/side, 2cm tall."
 
