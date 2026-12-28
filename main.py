@@ -1,134 +1,140 @@
 #!/usr/bin/env python3
-"""Two leaveners, two different jobs — that is the whole pancake.
+"""Editor's pass: one line, two leaveners working different shifts.
 
-Most recipes dump everything in together and then tell you to
-hurry, because the fizz is already escaping in the bowl. This
-one splits the work. Baking powder goes in at the start and
-rides through a ten-minute rest, quietly hydrating the flour.
-The soda and lemon wait outside until the pan is hot. Stirred
-in at the last second, they fizz where it counts: in the
-batter, in the pan, pushing up instead of sighing away on the
-counter while you hunt for a spatula.
+Reading the draft as an editor, the line earns its 200 characters
+because nothing in it is decoration. Every clause either sets a
+ratio, schedules a reaction, or tells the cook when to act. My
+revision therefore keeps the wording untouched and only rebuilds
+the program around it, so the reasoning below is easier to audit
+against the line itself.
 
-The flip cue matters as much as the chemistry. "Flip when
-bubbles appear" is useless — bubbles appear early and then
-heal over. Flip when a bubble pops and the hole stays open.
-That means the underside has set enough to hold its shape and
-the middle is no longer liquid. If the holes are still closing,
-give it fifteen more seconds rather than guessing. It is the
-one instruction in the line that adapts to your stove.
+The scheduling is the recipe. Baking powder is patient: it can sit
+through the ten-minute rest while the flour hydrates, and that rest
+is also what keeps a thick batter from tearing or spreading thin.
+Soda plus lemon is the opposite kind of leavener — it starts
+fizzing on contact and spends itself quickly — so the line holds
+it back until the pan is already hot. Mixed in at the last second,
+the gas is made where it is needed, inside a batter that is about
+to set, instead of sighing away in the bowl.
+
+The flip cue is the other load-bearing clause. Bubbles merely
+appearing proves nothing; early bubbles heal over. A bubble whose
+hole stays open means the underside has set and the middle has
+stopped being liquid, and the parenthetical fallback — fifteen
+more seconds if the holes still close — turns a vague instruction
+into one that adapts to whatever stove the reader owns. The 90
+seconds a side is only a sanity check on that cue, never a rival.
 """
 
 import os
 import sys
-from pathlib import Path
 
-# The amounts, and why they are not rounder numbers:
-#
-# 120g flour to 180ml buttermilk is deliberately thick — closer
-# to a soft dough that slumps than a batter that pours. Thin
-# batter spreads wide and fries flat no matter how much lift
-# you give it; this ratio stacks upward instead. It also means
-# 60ml per pancake (a scant quarter-cup, or four tablespoons)
-# lands as a mound about 9-10cm across and can plausibly reach
-# the promised 2cm tall. You get roughly five pancakes, which
-# is a real breakfast rather than a demonstration.
-#
-# One egg, whole. It binds and enriches without turning the
-# crumb custardy; two eggs make pancakes taste like a sweet
-# omelette and toughen as they sit. 15g butter — about a
-# tablespoon, melted — is enough for flavour and for edges that
-# crisp faintly, but not so much that the batter fries in its
-# own fat and goes greasy at the rim. Buttermilk rather than
-# milk because its acidity is doing quiet work all through the
-# rest, tenderising, and because plain milk pancakes taste
-# like nothing in particular. The lemon at the end then has a
-# second job: it wakes the soda up fast, and its brightness
-# survives cooking better than you would expect.
-#
-# 1 tsp baking powder for the slow, reliable lift; only
-# 1/2 tsp soda for the last-second push. More soda than that
-# and you taste it — that soapy, yellowed, over-browned crumb
-# that ruins otherwise good pancakes. The lemon is measured
-# to match the soda, not to make lemon pancakes.
-#
-# Rest 10m: flour needs time to drink, and a rested batter
-# spreads less and tears less. Longer than ten minutes and the
-# baking powder has spent too much of itself before the pan.
-# 190°C is hot enough to set the bottom and drive the soda's
-# fizz upward before it escapes sideways, cool enough that
-# 90 seconds a side gives you gold rather than scorch. The
-# 90s/side is a sanity check on the bubble cue, not a rival to
-# it: if your pan runs hot, trust the bubbles and ignore the
-# clock.
-#
-# What I left out, on purpose:
-#
-# Whipped egg whites — the classic route to tall pancakes, and
-# a bad fit for one line. "Whip to soft peaks, fold gently"
-# eats characters, adds a bowl, and the foam collapses if you
-# dawdle. The soda-and-lemon trick gets most of the height for
-# one stir. Sugar — a spoonful helps browning, but at 190°C
-# these brown fine without it, and unsweetened pancakes take
-# syrup, jam, or bacon equally well. Vanilla, cinnamon,
-# blueberries — flavourings, not structure; a one-line recipe
-# should spend its characters on the part people get wrong.
-# Salt — the honest omission. A pinch would help, and if you
-# cook from this line, add one. It lost its place to the
-# bubble cue, which prevents a ruined pancake; missing salt
-# only makes a slightly plainer one. Sifting, "lumps are fine",
-# greasing the pan — all true, all things a cook who owns
-# buttermilk already knows.
-#
-# Weak spots, plainly: buttermilk varies in thickness between
-# brands, so the first pancake is partly a test of your carton.
-# 190°C assumes you can judge or measure pan heat; on an
-# unmarked dial you are translating. And "2cm tall" is the
-# centre of a good one, not a guarantee for the last pancake
-# from batter that sat while the others fried — cook promptly
-# once the soda goes in, because that fizz will not wait.
-#
-# A note on stirring, since the line has no room for it: mix
-# the first batter only until the flour disappears, lumps and
-# all — overworking it develops gluten and the pancakes come
-# out chewy instead of tender. The last-second soda and lemon
-# get the same treatment: three or four folds to distribute
-# them, no more. You are not trying to make the batter smooth,
-# you are trying to keep the gas the lemon just made inside it.
-# Every extra stir knocks bubbles back out, which is exactly
-# the loss the last-second timing was meant to avoid. If a
-# streak of soda survives, it will show as a yellow spot with
-# a soapy bite, so fold from the bottom of the bowl where the
-# lemon juice pools. And do not press the pancake down with
-# the spatula after flipping, tempting as it is: that squeezes
-# out the lift you just paid for and the centre stays gummy.
+# The line is stored as three segments — ingredients, timing,
+# cooking — and joined without separators. Splitting it this way
+# makes each editorial decision visible: what goes in, when the
+# second leavener fires, and how the pancake is judged in the pan.
+# Joined, the segments reproduce the entry exactly, degree sign
+# and all: 200 characters, 201 bytes in UTF-8.
+SEGMENTS = (
+    "120g flour, 180ml buttermilk, 1 egg, 15g butter, "
+    "1 tsp baking powder; ",
+    "rest 10m, add 1/2 tsp soda+1 tsp lemon last-second, ",
+    "fry 60ml at 190°C, flip when bubbles stay (closing? +15s), "
+    "90s/side, 2cm tall.",
+)
 
-LINE = "120g flour, 180ml buttermilk, 1 egg, 15g butter, 1 tsp baking powder; rest 10m, add 1/2 tsp soda+1 tsp lemon last-second, fry 60ml at 190°C, flip when bubbles stay (closing? +15s), 90s/side, 2cm tall."
+# Why these amounts survive editing:
+#
+# The batter is deliberately thick. 120g flour against 180ml
+# buttermilk mounds rather than pours, and a mound stacks upward
+# where a thin batter only spreads and fries flat. At 60ml a
+# pancake the batch makes about five, each near 9-10cm across,
+# which is what makes the promised 2cm height plausible rather
+# than aspirational.
+#
+# One egg binds without turning the crumb custardy; a second egg
+# pushes the flavour toward sweet omelette and toughens as the
+# pancakes sit. 15g of butter, roughly a tablespoon melted, buys
+# flavour and faintly crisp edges without frying the rim in its
+# own fat. Buttermilk is not a luxury substitution: its acidity
+# tenderises through the rest, and the lemon at the end then has
+# two jobs — waking the soda instantly, and leaving a brightness
+# that survives the pan.
+#
+# The leavener split is measured, not generous. A teaspoon of
+# baking powder gives the slow, reliable lift; half a teaspoon of
+# soda gives the last-second push. More soda than that is tasted,
+# not seen: soapy, yellowed, over-browned. The teaspoon of lemon
+# is matched to the soda, not there to make lemon pancakes.
+#
+# 190°C sets the bottom fast enough to drive the fizz upward
+# before it escapes sideways, yet stays cool enough that ninety
+# seconds a side reads as gold rather than scorch. No thermometer?
+# Water flicked into the dry pan should skitter on its own steam;
+# butter should foam and smell nutty without browning on contact.
+#
+# What the line leaves out, and why an editor lets it: whipped egg
+# whites would add a bowl and a fragile foam for height the soda
+# trick mostly delivers with one stir. Sugar is unnecessary for
+# browning at this heat, and unsweetened pancakes take syrup, jam,
+# or bacon equally well. Vanilla, cinnamon, and blueberries are
+# flavour, not structure. Salt is the honest omission — a pinch
+# would help, and cooks should add one — but it lost its characters
+# to the flip cue, which prevents a ruined pancake where missing
+# salt only makes a plainer one.
+#
+# Two handling notes the line has no room for. Stir the first
+# batter only until the flour disappears, lumps and all; working
+# it smooth develops gluten and the crumb turns chewy. Fold the
+# soda and lemon in with three or four turns from the bottom of
+# the bowl, where the lemon pools, because every extra stir knocks
+# out gas the timing was designed to keep — and never press the
+# pancake flat after flipping, which squeezes out the lift and
+# leaves the centre gummy.
+#
+# Weak spots, stated plainly: buttermilk thickness varies by
+# brand, so the first pancake partly tests the carton; 190°C
+# assumes the cook can judge or measure pan heat; and the 2cm
+# figure is the centre of a good pancake, not a promise for the
+# last one from batter that waited. Once the soda goes in, cook
+# promptly — that fizz will not wait, and neither should you.
 
-MAX_CHARS = 200
+LIMIT = 200
 
 
-def check(line: str) -> None:
-    if "\n" in line or "\r" in line:
-        raise ValueError("recipe must fit on a single line")
+def assemble() -> str:
+    """Join the segments into the single entry line."""
+    return "".join(SEGMENTS)
+
+
+def guard(line: str) -> str:
+    """Refuse anything that is not one line within the limit."""
     if not line:
-        raise ValueError("recipe is empty")
-    if len(line) > MAX_CHARS:
-        raise ValueError(f"recipe is {len(line)} chars; limit is {MAX_CHARS}")
+        raise ValueError("entry line is empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if len(line) > LIMIT:
+        raise ValueError(f"entry is {len(line)} chars; limit is {LIMIT}")
+    return line
 
 
-def emit(line: str) -> Path:
-    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    destination.mkdir(parents=True, exist_ok=True)
-    target = destination / "entry.txt"
-    # The line and nothing else — no title, no trailing newline.
-    target.write_bytes(line.encode("utf-8"))
-    return target
+def deliver(line: str) -> str:
+    """Write the line, and only the line, to entry.txt.
+
+    The destination directory comes from MAKEFUN_OUTPUT_DIR and
+    defaults to /output. No title, no trailing newline: the file
+    is the recipe and nothing else.
+    """
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "wb") as handle:
+        handle.write(line.encode("utf-8"))
+    return path
 
 
 def main() -> int:
-    check(LINE)
-    emit(LINE)
+    deliver(guard(assemble()))
     return 0
 
 
